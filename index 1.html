@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tekanan dalam Kehidupan Sehari-hari - IPA Kelas 8 SMP</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        skybrand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi scrollbar & transisi halus */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0f9ff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7dd3fc;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0ea5e9;
+        }
+        .formula-box {
+            background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
+        }
+        .svg-container {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+        .quiz-option {
+            transition: all 0.2s ease;
+        }
+        .quiz-option:hover:not(:disabled) {
+            transform: translateY(-1px);
+            border-color: #0ea5e9;
+            background-color: #f0f9ff;
+        }
+        /* Animasi accordion pembahasan */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] summary .chevron-icon {
+            transform: rotate(180deg);
+        }
+        .chevron-icon {
+            transition: transform 0.25s ease;
+        }
+    </style>
+</head>
+<body class="bg-skybrand-50 text-slate-800 font-sans antialiased selection:bg-skybrand-200 selection:text-skybrand-900">
+
+    <!-- ==================== HEADER & NAVIGASI STICKY ==================== -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-skybrand-100 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Judul Mini -->
+                <a href="#beranda" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-skybrand-400 to-skybrand-600 text-white flex items-center justify-center shadow-md shadow-skybrand-200 group-hover:scale-105 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                        </svg>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="font-display font-bold text-slate-900 text-base sm:text-lg block">IPA Kelas 8</span>
+                        <span class="text-xs font-medium text-skybrand-600 block">Materi Tekanan</span>
+                    </div>
+                </a>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="#pengantar" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-skybrand-700 hover:bg-skybrand-50 transition">Pengantar</a>
+                    <a href="#padat" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-skybrand-700 hover:bg-skybrand-50 transition">Padat</a>
+                    <a href="#cair" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-skybrand-700 hover:bg-skybrand-50 transition">Cair</a>
+                    <a href="#gas" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-skybrand-700 hover:bg-skybrand-50 transition">Gas</a>
+                    <a href="#hukum" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-skybrand-700 hover:bg-skybrand-50 transition">Pascal & Archimedes</a>
+                    <a href="#kuis" class="px-3 py-2 rounded-lg text-sm font-semibold text-white bg-skybrand-500 hover:bg-skybrand-600 shadow-sm transition ml-1">Kuis</a>
+                    <a href="#kesimpulan" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-skybrand-700 hover:bg-skybrand-50 transition">Kesimpulan</a>
+                </nav>
+
+                <!-- Tombol Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-skybrand-50 hover:text-skybrand-600 focus:outline-none focus:ring-2 focus:ring-skybrand-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-skybrand-100 shadow-lg">
+            <div class="px-4 py-3 space-y-1">
+                <a href="#pengantar" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-skybrand-50 hover:text-skybrand-700">1. Pengantar Besaran Dasar</a>
+                <a href="#padat" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-skybrand-50 hover:text-skybrand-700">2. Tekanan Zat Padat</a>
+                <a href="#cair" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-skybrand-50 hover:text-skybrand-700">3. Tekanan Zat Cair</a>
+                <a href="#gas" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-skybrand-50 hover:text-skybrand-700">4. Tekanan Gas</a>
+                <a href="#hukum" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-skybrand-50 hover:text-skybrand-700">5. Hukum Pascal & Archimedes</a>
+                <a href="#kuis" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-semibold text-skybrand-700 bg-skybrand-50">6. Kuis Interaktif (10 Soal)</a>
+                <a href="#kesimpulan" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-700 hover:bg-skybrand-50 hover:text-skybrand-700">7. Kesimpulan</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="beranda" class="relative overflow-hidden bg-gradient-to-br from-skybrand-600 via-skybrand-500 to-cyan-500 text-white py-16 sm:py-24">
+        <!-- Dekorasi Latar Lingkaran -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-cyan-300/20 blur-2xl pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-sm text-sky-50 text-xs sm:text-sm font-semibold mb-6 border border-white/20">
+                ✨ Materi IPA Kelas 8 SMP • Pembelajaran Interaktif
+            </span>
+            <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                Tekanan dalam Kehidupan Sehari-hari
+            </h1>
+            <p class="text-sky-50 text-base sm:text-lg lg:text-xl max-w-2xl mx-auto leading-relaxed mb-8">
+                Pernah bertanya kenapa paku yang runcing mudah menancap di dinding, kenapa sedotan bisa mengangkat minuman, atau kenapa pelampung bisa mengapung? Yuk, pelajari rahasia fisika di baliknya dengan cara yang seru dan mudah!
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#pengantar" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white text-skybrand-700 font-bold text-base shadow-lg hover:bg-skybrand-50 hover:shadow-xl transition">
+                    Mulai Belajar
+                </a>
+                <a href="#kuis" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-skybrand-700/60 hover:bg-skybrand-700/80 text-white font-semibold text-base border border-white/30 backdrop-blur-sm transition">
+                    Langsung ke Kuis 🎯
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BAGIAN UTAMA KONTEN ==================== -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
+
+        <!-- 1. PENGANTAR: FONDASI BESARAN FISIKA -->
+        <section id="pengantar" class="scroll-mt-24">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-skybrand-600 font-bold text-sm uppercase tracking-wider">Bagian 1 • Persiapan Dasar</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900 mt-1 mb-3">Fondasi Besaran Fisika</h2>
+                <p class="text-slate-600">Sebelum masuk ke materi tekanan, kita perlu mengenal 4 besaran dasar yang sering muncul dalam rumus-rumus tekanan berikut ini.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Kartu Gaya -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-skybrand-100 hover:shadow-md hover:border-skybrand-300 transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center font-display font-bold text-xl mb-4">F</div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Gaya</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Tarikan atau dorongan yang dapat mengubah bentuk, arah, atau gerak suatu benda. Dalam tekanan, gaya sering berasal dari berat benda ($W = m \times g$).
+                        </p>
+                    </div>
+                    <div class="space-y-2 pt-3 border-t border-slate-100">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-500">Satuan SI:</span>
+                            <span class="font-bold text-slate-800">Newton (N)</span>
+                        </div>
+                        <div class="bg-slate-50 rounded-lg px-3 py-2 text-center font-mono text-sm font-semibold text-rose-700">
+                            F = m × a &nbsp;|&nbsp; W = m × g
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu Massa -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-skybrand-100 hover:shadow-md hover:border-skybrand-300 transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-display font-bold text-xl mb-4">m</div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Massa</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Banyaknya zat atau materi yang terkandung di dalam suatu benda. Berbeda dengan berat, nilai massa selalu tetap di mana saja.
+                        </p>
+                    </div>
+                    <div class="space-y-2 pt-3 border-t border-slate-100">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-500">Satuan SI:</span>
+                            <span class="font-bold text-slate-800">Kilogram (kg)</span>
+                        </div>
+                        <div class="bg-slate-50 rounded-lg px-3 py-2 text-center font-mono text-sm font-semibold text-amber-700">
+                            m = ρ × V
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu Massa Jenis -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-skybrand-100 hover:shadow-md hover:border-skybrand-300 transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-skybrand-100 text-skybrand-600 flex items-center justify-center font-display font-bold text-xl mb-4">ρ</div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Massa Jenis</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Tingkat kerapatan suatu zat, yaitu perbandingan antara massa benda dengan volumenya. Dibaca "rho" (ρ). Contoh: air = 1000 kg/m³.
+                        </p>
+                    </div>
+                    <div class="space-y-2 pt-3 border-t border-slate-100">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-500">Satuan SI:</span>
+                            <span class="font-bold text-slate-800">kg/m³</span>
+                        </div>
+                        <div class="bg-slate-50 rounded-lg px-3 py-2 text-center font-mono text-sm font-semibold text-skybrand-700">
+                            ρ = m / V
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kartu Volume -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-skybrand-100 hover:shadow-md hover:border-skybrand-300 transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-display font-bold text-xl mb-4">V</div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Volume</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            Besarnya ruang yang ditempati oleh suatu benda (baik benda padat, cair, maupun gas). Pada balok dihitung dari panjang × lebar × tinggi.
+                        </p>
+                    </div>
+                    <div class="space-y-2 pt-3 border-t border-slate-100">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-500">Satuan SI:</span>
+                            <span class="font-bold text-slate-800">m³ (meter kubik)</span>
+                        </div>
+                        <div class="bg-slate-50 rounded-lg px-3 py-2 text-center font-mono text-sm font-semibold text-emerald-700">
+                            V = m / ρ
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. TEKANAN ZAT PADAT -->
+        <section id="padat" class="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-skybrand-100">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+                <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs uppercase tracking-wide">Bagian 2</span>
+                <span class="text-sm text-slate-500 font-medium">Zat Padat</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mb-4">Tekanan Zat Padat</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Penjelasan & Rumus -->
+                <div class="lg:col-span-7 space-y-6">
+                    <p class="text-slate-700 leading-relaxed text-base">
+                        <strong>Pengertian sederhana:</strong> Tekanan zat padat adalah besarnya gaya dorong yang diberikan benda pada setiap satuan luas permukaan yang disentuhnya. Semakin <strong>kecil</strong> luas permukaan sentuh (runcing/tajam), semakin <strong>besar</strong> tekanannya!
+                    </p>
+
+                    <!-- Rumus -->
+                    <div class="formula-box rounded-2xl p-5 border border-skybrand-200">
+                        <div class="text-xs font-bold text-skybrand-700 uppercase tracking-wider mb-2">Rumus Tekanan Zat Padat</div>
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                            <div class="bg-white rounded-xl px-6 py-3 shadow-sm border border-skybrand-100 text-center">
+                                <span class="font-display text-2xl font-extrabold text-skybrand-700">P = F / A</span>
+                            </div>
+                            <ul class="text-sm text-slate-700 space-y-1">
+                                <li><strong class="text-skybrand-800">P</strong> = Tekanan (N/m² atau Pascal / Pa)</li>
+                                <li><strong class="text-skybrand-800">F</strong> = Gaya tekan (Newton / N)</li>
+                                <li><strong class="text-skybrand-800">A</strong> = Luas bidang tekan (m²)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Contoh Sehari-hari -->
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-3">Contoh dalam Kehidupan Sehari-hari:</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="bg-skybrand-50/70 rounded-xl p-3.5 border border-skybrand-100">
+                                <div class="text-xl mb-1">🔨</div>
+                                <div class="font-semibold text-sm text-slate-900">Paku Runcing</div>
+                                <p class="text-xs text-slate-600 mt-1">Ujung paku dibuat runcing (luas A kecil) agar mudah menembus dinding kayu.</p>
+                            </div>
+                            <div class="bg-skybrand-50/70 rounded-xl p-3.5 border border-skybrand-100">
+                                <div class="text-xl mb-1">🥾</div>
+                                <div class="font-semibold text-sm text-slate-900">Sepatu Salju</div>
+                                <p class="text-xs text-slate-600 mt-1">Alasnya lebar (luas A besar) sehingga tekanan kecil dan tidak mudah tenggelam di salju.</p>
+                            </div>
+                            <div class="bg-skybrand-50/70 rounded-xl p-3.5 border border-skybrand-100">
+                                <div class="text-xl mb-1">🔪</div>
+                                <div class="font-semibold text-sm text-slate-900">Pisau Tajam</div>
+                                <p class="text-xs text-slate-600 mt-1">Mata pisau tipis menghasilkan tekanan besar sehingga sayur mudah terpotong.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ilustrasi SVG -->
+                <div class="lg:col-span-5">
+                    <div class="svg-container rounded-2xl p-4">
+                        <svg viewBox="0 0 360 220" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Latar langit lembut -->
+                            <rect width="360" height="220" rx="12" fill="#f8fafc"/>
+                            <!-- Judul kecil di SVG -->
+                            <text x="95" y="24" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#0369a1" text-anchor="middle">Paku Runcing (A kecil)</text>
+                            <text x="265" y="24" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#475569" text-anchor="middle">Paku Tumpul (A besar)</text>
+
+                            <!-- Balok Kayu Kiri -->
+                            <rect x="35" y="135" width="120" height="65" rx="6" fill="#d97706" opacity="0.85"/>
+                            <path d="M35 150 H155 M35 170 H155 M35 188 H155" stroke="#b45309" stroke-width="1.5" opacity="0.5"/>
+                            <!-- Paku Runcing (menancap dalam) -->
+                            <rect x="75" y="55" width="40" height="8" rx="2" fill="#475569"/>
+                            <polygon points="89,63 101,63 101,150 95,168 89,150" fill="#64748b"/>
+                            <!-- Panah Gaya F -->
+                            <line x1="95" y1="32" x2="95" y2="50" stroke="#e11d48" stroke-width="3" marker-end="url(#arrowRed)"/>
+                            <text x="108" y="45" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#e11d48">F</text>
+                            <text x="95" y="213" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#0369a1" text-anchor="middle">Tekanan Besar → Menancap!</text>
+
+                            <!-- Garis Pemisah -->
+                            <line x1="180" y1="20" x2="180" y2="205" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+
+                            <!-- Balok Kayu Kanan -->
+                            <rect x="205" y="135" width="120" height="65" rx="6" fill="#d97706" opacity="0.85"/>
+                            <path d="M205 150 H325 M205 170 H325 M205 188 H325" stroke="#b45309" stroke-width="1.5" opacity="0.5"/>
+                            <!-- Paku Tumpul (tertahan di permukaan) -->
+                            <rect x="245" y="55" width="40" height="8" rx="2" fill="#475569"/>
+                            <rect x="253" y="63" width="24" height="72" fill="#64748b"/>
+                            <!-- Panah Gaya F -->
+                            <line x1="265" y1="32" x2="265" y2="50" stroke="#e11d48" stroke-width="3"/>
+                            <text x="278" y="45" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#e11d48">F</text>
+                            <text x="265" y="213" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#64748b" text-anchor="middle">Tekanan Kecil → Sulit Masuk</text>
+
+                            <defs>
+                                <marker id="arrowRed" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                                    <path d="M0,0 L6,3 L0,6 Z" fill="#e11d48"/>
+                                </marker>
+                            </defs>
+                        </svg>
+                        <p class="text-xs text-slate-500 text-center mt-2">
+                            <strong>Gambar 1:</strong> Dengan gaya dorong (F) yang sama, paku berujung runcing menancap lebih mudah karena luas bidang tekan (A) lebih kecil.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contoh Soal Tekanan Zat Padat -->
+            <div class="mt-8 space-y-3">
+                <h3 class="font-display font-bold text-lg text-slate-900">Contoh Soal & Pembahasan</h3>
+                
+                <!-- Soal 1 -->
+                <details class="group bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
+                    <summary class="flex items-center justify-between p-4 cursor-pointer font-medium text-slate-800 hover:bg-skybrand-50 transition">
+                        <span><strong>Soal 1:</strong> Sebuah balok memiliki berat 120 N dan luas alas 0,4 m². Berapakah tekanan yang diberikan balok pada lantai?</span>
+                        <svg class="chevron-icon w-5 h-5 text-skybrand-600 shrink-0 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </summary>
+                    <div class="p-4 pt-0 text-sm text-slate-700 border-t border-slate-200 bg-white space-y-1.5">
+                        <p class="pt-3"><strong>Diketahui:</strong> F = 120 N, A = 0,4 m²</p>
+                        <p><strong>Ditanya:</strong> P (tekanan)?</p>
+                        <p><strong>Jawab:</strong></p>
+                        <p class="font-mono bg-skybrand-50 p-2.5 rounded-lg inline-block">P = F / A = 120 / 0,4 = 300 N/m² (atau 300 Pa)</p>
+                        <p class="text-skybrand-700 font-medium">Jadi, tekanan balok pada lantai adalah <strong>300 Pa</strong>.</p>
+                    </div>
+                </details>
+
+                <!-- Soal 2 -->
+                <details class="group bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
+                    <summary class="flex items-center justify-between p-4 cursor-pointer font-medium text-slate-800 hover:bg-skybrand-50 transition">
+                        <span><strong>Soal 2:</strong> Sebuah paku ditekan dengan gaya 50 N. Jika luas ujung paku adalah 0,0002 m², hitung tekanan pada ujung paku tersebut!</span>
+                        <svg class="chevron-icon w-5 h-5 text-skybrand-600 shrink-0 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </summary>
+                    <div class="p-4 pt-0 text-sm text-slate-700 border-t border-slate-200 bg-white space-y-1.5">
+                        <p class="pt-3"><strong>Diketahui:</strong> F = 50 N, A = 0,0002 m²</p>
+                        <p><strong>Ditanya:</strong> P?</p>
+                        <p><strong>Jawab:</strong></p>
+                        <p class="font-mono bg-skybrand-50 p-2.5 rounded-lg inline-block">P = F / A = 50 / 0,0002 = 250.000 Pa (atau 250 kPa)</p>
+                        <p class="text-skybrand-700 font-medium">Jadi, tekanan pada ujung paku sangat besar, yaitu <strong>250.000 Pa</strong>.</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- 3. TEKANAN ZAT CAIR (HIDROSTATIS) -->
+        <section id="cair" class="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-skybrand-100">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+                <span class="px-3 py-1 rounded-full bg-cyan-100 text-cyan-800 font-bold text-xs uppercase tracking-wide">Bagian 3</span>
+                <span class="text-sm text-slate-500 font-medium">Zat Cair</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mb-4">Tekanan Zat Cair (Hidrostatis)</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Ilustrasi SVG di Kiri pada Desktop -->
+                <div class="lg:col-span-5 order-2 lg:order-1">
+                    <div class="svg-container rounded-2xl p-4">
+                        <svg viewBox="0 0 360 220" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="360" height="220" rx="12" fill="#f8fafc"/>
+                            <!-- Bejana Air -->
+                            <rect x="45" y="30" width="110" height="165" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+                            <!-- Isi Air -->
+                            <rect x="48" y="55" width="104" height="137" fill="#38bdf8" opacity="0.65"/>
+                            <!-- Permukaan atas -->
+                            <line x1="48" y1="55" x2="152" y2="55" stroke="#0369a1" stroke-width="2"/>
+                            <text x="100" y="48" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#0369a1" text-anchor="middle">Permukaan (h = 0)</text>
+
+                            <!-- Lubang 1 (atas) -->
+                            <circle cx="155" cy="85" r="4" fill="#0c4a6e"/>
+                            <path d="M155,85 Q185,88 195,192" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+
+                            <!-- Lubang 2 (tengah) -->
+                            <circle cx="155" cy="125" r="4" fill="#0c4a6e"/>
+                            <path d="M155,125 Q220,128 245,192" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+
+                            <!-- Lubang 3 (bawah) -->
+                            <circle cx="155" cy="165" r="4" fill="#0c4a6e"/>
+                            <path d="M155,165 Q270,165 310,192" fill="none" stroke="#0369a1" stroke-width="4.5" stroke-linecap="round"/>
+
+                            <!-- Label Kedalaman h -->
+                            <line x1="30" y1="55" x2="30" y2="165" stroke="#e11d48" stroke-width="2" stroke-dasharray="3 2"/>
+                            <text x="18" y="115" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#e11d48">h</text>
+
+                            <!-- Lantai -->
+                            <line x1="25" y1="195" x2="335" y2="195" stroke="#64748b" stroke-width="3"/>
+                            <text x="275" y="182" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0369a1">Pancaran terjauh</text>
+                        </svg>
+                        <p class="text-xs text-slate-500 text-center mt-2">
+                            <strong>Gambar 2:</strong> Semakin dalam posisi lubang dari permukaan air (h makin besar), semakin jauh pancaran air karena tekanan hidrostatis makin besar.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Penjelasan & Rumus -->
+                <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
+                    <p class="text-slate-700 leading-relaxed text-base">
+                        <strong>Pengertian sederhana:</strong> Tekanan hidrostatis adalah tekanan yang dihasilkan oleh zat cair yang diam akibat berat zat cair di atasnya. Semakin <strong>dalam</strong> posisinya, semakin <strong>besar</strong> tekanannya.
+                    </p>
+
+                    <div class="formula-box rounded-2xl p-5 border border-skybrand-200">
+                        <div class="text-xs font-bold text-skybrand-700 uppercase tracking-wider mb-2">Rumus Tekanan Hidrostatis</div>
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                            <div class="bg-white rounded-xl px-6 py-3 shadow-sm border border-skybrand-100 text-center">
+                                <span class="font-display text-2xl font-extrabold text-skybrand-700">P<sub>h</sub> = ρ · g · h</span>
+                            </div>
+                            <ul class="text-sm text-slate-700 space-y-1">
+                                <li><strong class="text-skybrand-800">P<sub>h</sub></strong> = Tekanan hidrostatis (Pa)</li>
+                                <li><strong class="text-skybrand-800">ρ</strong> = Massa jenis zat cair (kg/m³)</li>
+                                <li><strong class="text-skybrand-800">g</strong> = Percepatan gravitasi (10 m/s²)</li>
+                                <li><strong class="text-skybrand-800">h</strong> = Kedalaman diukur dari permukaan (m)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-3">Contoh dalam Kehidupan Sehari-hari:</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="bg-skybrand-50/70 rounded-xl p-3.5 border border-skybrand-100">
+                                <div class="text-xl mb-1">🛢️</div>
+                                <div class="font-semibold text-sm text-slate-900">Air dan Minyak</div>
+                                <p class="text-xs text-slate-600 mt-1">Saat dicampur, minyak berada di atas air karena massa jenis (ρ) minyak lebih kecil.</p>
+                            </div>
+                            <div class="bg-skybrand-50/70 rounded-xl p-3.5 border border-skybrand-100">
+                                <div class="text-xl mb-1">🧱</div>
+                                <div class="font-semibold text-sm text-slate-900">Dinding Bendungan</div>
+                                <p class="text-xs text-slate-600 mt-1">Dibuat lebih tebal di bagian bawah agar kuat menahan tekanan air yang sangat besar.</p>
+                            </div>
+                            <div class="bg-skybrand-50/70 rounded-xl p-3.5 border border-skybrand-100">
+                                <div class="text-xl mb-1">🤿</div>
+                                <div class="font-semibold text-sm text-slate-900">Menyelam Dalam</div>
+                                <p class="text-xs text-slate-600 mt-1">Semakin dalam kita menyelam di kolam atau laut, telinga terasa sakit akibat tekanan air.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contoh Soal -->
+            <div class="mt-8 space-y-3">
+                <h3 class="font-display font-bold text-lg text-slate-900">Contoh Soal & Pembahasan</h3>
+                <details class="group bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
+                    <summary class="flex items-center justify-between p-4 cursor-pointer font-medium text-slate-800 hover:bg-skybrand-50 transition">
+                        <span><strong>Soal:</strong> Seekor ikan berenang pada kedalaman 3 meter di bawah permukaan air danau (ρ = 1.000 kg/m³, g = 10 m/s²). Berapa tekanan hidrostatis yang dialami ikan?</span>
+                        <svg class="chevron-icon w-5 h-5 text-skybrand-600 shrink-0 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </summary>
+                    <div class="p-4 pt-0 text-sm text-slate-700 border-t border-slate-200 bg-white space-y-1.5">
+                        <p class="pt-3"><strong>Diketahui:</strong> ρ = 1.000 kg/m³, g = 10 m/s², h = 3 m</p>
+                        <p><strong>Ditanya:</strong> P<sub>h</sub>?</p>
+                        <p><strong>Jawab:</strong></p>
+                        <p class="font-mono bg-skybrand-50 p-2.5 rounded-lg inline-block">P<sub>h</sub> = ρ × g × h = 1.000 × 10 × 3 = 30.000 Pa</p>
+                        <p class="text-skybrand-700 font-medium">Jadi, ikan tersebut mengalami tekanan hidrostatis sebesar <strong>30.000 Pa (30 kPa)</strong>.</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- 4. TEKANAN GAS -->
+        <section id="gas" class="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-skybrand-100">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs uppercase tracking-wide">Bagian 4</span>
+                <span class="text-sm text-slate-500 font-medium">Zat Gas</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mb-4">Tekanan Gas</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-7 space-y-6">
+                    <p class="text-slate-700 leading-relaxed text-base">
+                        <strong>Pengertian sederhana:</strong> Tekanan gas terjadi karena partikel-partikel gas yang terus bergerak dan menumbuk dinding wadahnya. Udara di sekitar kita juga memiliki berat yang menghasilkan <strong>tekanan atmosfer</strong> (sekitar 1 atm atau 76 cmHg di permukaan laut).
+                    </p>
+
+                    <div class="formula-box rounded-2xl p-5 border border-skybrand-200 space-y-3">
+                        <div class="text-xs font-bold text-skybrand-700 uppercase tracking-wider">Rumus Umum & Hukum Boyle (Ringan)</div>
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                            <div class="bg-white rounded-xl px-5 py-2.5 shadow-sm border border-skybrand-100 text-center">
+                                <span class="font-display text-xl font-extrabold text-skybrand-700">P<sub>1</sub> · V<sub>1</sub> = P<sub>2</sub> · V<sub>2</sub></span>
+                            </div>
+                            <p class="text-sm text-slate-700">
+                                Pada suhu tetap, jika <strong>volume (V)</strong> ruang diperkecil, maka <strong>tekanan gas (P)</strong> akan menjadi lebih besar.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 mb-3">Contoh dalam Kehidupan Sehari-hari:</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="bg-skybrand-50/70 rounded-xl p-3.5 border border-skybrand-100">
+                                <div class="text-xl mb-1">🥤</div>
+                                <div class="font-semibold text-sm text-slate-900">Menyedot Minuman</div>
+                                <p class="text-xs text-slate-600 mt-1">Saat disedot, tekanan udara di dalam pipet turun sehingga tekanan udara luar mendorong air naik.</p>
+                            </div>
+                            <div class="bg-skybrand-50/70 rounded-xl p-3.5 border border-skybrand-100">
+                                <div class="text-xl mb-1">🚲</div>
+                                <div class="font-semibold text-sm text-slate-900">Memompa Ban</div>
+                                <p class="text-xs text-slate-600 mt-1">Udara ditekan masuk ke ban sehingga tekanan gas di dalam ban membesar dan ban menjadi keras.</p>
+                            </div>
+                            <div class="bg-skybrand-50/70 rounded-xl p-3.5 border border-skybrand-100">
+                                <div class="text-xl mb-1">🎈</div>
+                                <div class="font-semibold text-sm text-slate-900">Balon Udara</div>
+                                <p class="text-xs text-slate-600 mt-1">Udara di dalam balon dipanaskan sehingga lebih renggang dan balon bisa naik ke atas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ilustrasi SVG Sedotan -->
+                <div class="lg:col-span-5">
+                    <div class="svg-container rounded-2xl p-4">
+                        <svg viewBox="0 0 360 220" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="360" height="220" rx="12" fill="#f8fafc"/>
+                            <!-- Gelas -->
+                            <polygon points="115,90 245,90 230,200 130,200" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+                            <!-- Minuman -->
+                            <polygon points="122,125 238,125 229,198 131,198" fill="#38bdf8" opacity="0.8"/>
+                            <!-- Sedotan -->
+                            <rect x="172" y="30" width="16" height="150" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+                            <!-- Air naik di dalam sedotan -->
+                            <rect x="174" y="65" width="12" height="113" fill="#0284c7" opacity="0.85"/>
+                            <!-- Panah Disedot di atas -->
+                            <line x1="180" y1="26" x2="180" y2="8" stroke="#059669" stroke-width="3"/>
+                            <text x="195" y="20" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#059669">Disedot (P dalam ↓)</text>
+                            <!-- Panah Tekanan Udara Luar -->
+                            <line x1="145" y1="98" x2="145" y2="120" stroke="#e11d48" stroke-width="2.5"/>
+                            <line x1="215" y1="98" x2="215" y2="120" stroke="#e11d48" stroke-width="2.5"/>
+                            <text x="72" y="108" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#e11d48">Tekanan</text>
+                            <text x="72" y="120" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#e11d48">Udara Luar</text>
+                            <text x="252" y="108" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#e11d48">Mendorong</text>
+                            <text x="252" y="120" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#e11d48">Cairan Naik</text>
+                        </svg>
+                        <p class="text-xs text-slate-500 text-center mt-2">
+                            <strong>Gambar 3:</strong> Ketika disedot, tekanan udara di dalam sedotan berkurang sehingga tekanan udara luar mendorong cairan naik ke mulut.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contoh Soal Gas -->
+            <div class="mt-8 space-y-3">
+                <h3 class="font-display font-bold text-lg text-slate-900">Contoh Soal & Pembahasan</h3>
+                <details class="group bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
+                    <summary class="flex items-center justify-between p-4 cursor-pointer font-medium text-slate-800 hover:bg-skybrand-50 transition">
+                        <span><strong>Soal:</strong> Gas dalam ruang tertutup memiliki volume 4 liter dan tekanan 2 atm. Jika volumenya diperkecil menjadi 2 liter pada suhu tetap, berapa tekanannya sekarang?</span>
+                        <svg class="chevron-icon w-5 h-5 text-skybrand-600 shrink-0 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </summary>
+                    <div class="p-4 pt-0 text-sm text-slate-700 border-t border-slate-200 bg-white space-y-1.5">
+                        <p class="pt-3"><strong>Diketahui:</strong> V<sub>1</sub> = 4 L, P<sub>1</sub> = 2 atm, V<sub>2</sub> = 2 L</p>
+                        <p><strong>Ditanya:</strong> P<sub>2</sub>?</p>
+                        <p><strong>Jawab:</strong></p>
+                        <p class="font-mono bg-skybrand-50 p-2.5 rounded-lg inline-block">P<sub>1</sub> × V<sub>1</sub> = P<sub>2</sub> × V<sub>2</sub> → 2 × 4 = P<sub>2</sub> × 2 → P<sub>2</sub> = 8 / 2 = 4 atm</p>
+                        <p class="text-skybrand-700 font-medium">Jadi, tekanan gas sekarang menjadi <strong>4 atm</strong> (dua kali lebih besar).</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- 5. HUKUM PASCAL & HUKUM ARCHIMEDES -->
+        <section id="hukum" class="scroll-mt-24 space-y-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-skybrand-600 font-bold text-sm uppercase tracking-wider">Bagian 5 • Penerapan Penting</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900 mt-1">Hukum Pascal & Hukum Archimedes</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- HUKUM PASCAL -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-skybrand-100 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <span class="inline-block px-3 py-1 rounded-full bg-purple-100 text-purple-700 font-bold text-xs uppercase">Hukum Pascal</span>
+                        <h3 class="font-display text-2xl font-bold text-slate-900">Tekanan Diteruskan Sama Besar</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Tekanan yang diberikan pada zat cair dalam ruang tertutup akan <strong>diteruskan ke segala arah dengan sama besar</strong>. Contoh: dongkrak hidrolik dan rem hidrolik.
+                        </p>
+                        <div class="formula-box rounded-xl p-4 border border-skybrand-200 text-center">
+                            <span class="font-display text-xl font-extrabold text-skybrand-700">F<sub>1</sub> / A<sub>1</sub> = F<sub>2</sub> / A<sub>2</sub></span>
+                            <p class="text-xs text-slate-600 mt-1">F = Gaya (N), A = Luas penampang piston (m²)</p>
+                        </div>
+
+                        <!-- SVG Dongkrak Hidrolik -->
+                        <div class="svg-container rounded-xl p-3">
+                            <svg viewBox="0 0 320 150" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="320" height="150" rx="10" fill="#f8fafc"/>
+                                <!-- Bejana U -->
+                                <path d="M55,40 L55,125 L265,125 L265,40 L205,40 L205,95 L95,95 L95,40 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
+                                <!-- Piston Kiri (Kecil) -->
+                                <rect x="57" y="50" width="36" height="10" fill="#475569"/>
+                                <line x1="75" y1="25" x2="75" y2="48" stroke="#e11d48" stroke-width="3"/>
+                                <text x="75" y="20" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#e11d48" text-anchor="middle">F₁ (Kecil)</text>
+                                <text x="75" y="140" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#0369a1" text-anchor="middle">A₁</text>
+                                <!-- Piston Kanan (Besar) -->
+                                <rect x="207" y="55" width="56" height="10" fill="#475569"/>
+                                <rect x="217" y="30" width="36" height="25" rx="3" fill="#f59e0b"/>
+                                <text x="235" y="46" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">MOBIL</text>
+                                <text x="235" y="20" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#059669" text-anchor="middle">F₂ (Besar)</text>
+                                <text x="235" y="140" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#0369a1" text-anchor="middle">A₂</text>
+                            </svg>
+                            <p class="text-[11px] text-slate-500 text-center mt-1">Gaya kecil (F₁) pada penampang kecil mampu mengangkat beban berat (F₂) pada penampang besar.</p>
+                        </div>
+                    </div>
+
+                    <details class="mt-4 group bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
+                        <summary class="flex items-center justify-between p-3 cursor-pointer text-sm font-semibold text-slate-800 hover:bg-skybrand-50">
+                            <span>Contoh Soal Hukum Pascal</span>
+                            <svg class="chevron-icon w-4 h-4 text-skybrand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </summary>
+                        <div class="p-3 text-xs text-slate-700 bg-white border-t border-slate-200 space-y-1">
+                            <p>Dongkrak hidrolik memiliki A₁ = 2 cm² dan A₂ = 100 cm². Jika F₁ = 40 N, berapakah F₂?</p>
+                            <p class="font-mono bg-skybrand-50 p-2 rounded">40 / 2 = F₂ / 100 → 20 = F₂ / 100 → <strong>F₂ = 2.000 N</strong></p>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- HUKUM ARCHIMEDES -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-skybrand-100 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <span class="inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-800 font-bold text-xs uppercase">Hukum Archimedes</span>
+                        <h3 class="font-display text-2xl font-bold text-slate-900">Gaya Apung (F<sub>a</sub>)</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Benda yang dicelupkan ke dalam zat cair akan mengalami <strong>gaya ke atas (gaya apung)</strong> sebesar berat zat cair yang dipindahkan. Contoh: pelampung, kapal laut, dan kapal selam.
+                        </p>
+                        <div class="formula-box rounded-xl p-4 border border-skybrand-200 text-center">
+                            <span class="font-display text-xl font-extrabold text-skybrand-700">F<sub>a</sub> = ρ · g · V<sub>celup</sub></span>
+                            <p class="text-xs text-slate-600 mt-1">3 Kondisi: <strong>Mengapung</strong> (ρ<sub>benda</sub> &lt; ρ<sub>cair</sub>), <strong>Melayang</strong> (ρ<sub>benda</sub> = ρ<sub>cair</sub>), <strong>Tenggelam</strong> (ρ<sub>benda</sub> &gt; ρ<sub>cair</sub>)</p>
+                        </div>
+
+                        <!-- SVG 3 Kondisi Benda -->
+                        <div class="svg-container rounded-xl p-3">
+                            <svg viewBox="0 0 320 150" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="320" height="150" rx="10" fill="#f8fafc"/>
+                                <!-- Air -->
+                                <rect x="20" y="38" width="280" height="92" rx="6" fill="#38bdf8" opacity="0.55" stroke="#0284c7" stroke-width="2"/>
+                                <!-- Mengapung -->
+                                <rect x="45" y="24" width="46" height="32" rx="6" fill="#fb923c" stroke="#c2410c" stroke-width="2"/>
+                                <text x="68" y="143" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0369a1" text-anchor="middle">Mengapung</text>
+                                <!-- Melayang -->
+                                <rect x="137" y="68" width="46" height="32" rx="6" fill="#a855f7" stroke="#6b21a8" stroke-width="2"/>
+                                <text x="160" y="143" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0369a1" text-anchor="middle">Melayang</text>
+                                <!-- Tenggelam -->
+                                <rect x="229" y="96" width="46" height="32" rx="6" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+                                <text x="252" y="143" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#0369a1" text-anchor="middle">Tenggelam</text>
+                            </svg>
+                            <p class="text-[11px] text-slate-500 text-center mt-1">Posisi benda ditentukan oleh perbandingan massa jenis benda dan massa jenis air.</p>
+                        </div>
+                    </div>
+
+                    <details class="mt-4 group bg-slate-50 rounded-xl border border-slate-200 overflow-hidden">
+                        <summary class="flex items-center justify-between p-3 cursor-pointer text-sm font-semibold text-slate-800 hover:bg-skybrand-50">
+                            <span>Contoh Soal Hukum Archimedes</span>
+                            <svg class="chevron-icon w-4 h-4 text-skybrand-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </summary>
+                        <div class="p-3 text-xs text-slate-700 bg-white border-t border-slate-200 space-y-1">
+                            <p>Pelampung dengan volume tercelup 0,02 m³ berada di air (ρ = 1.000 kg/m³, g = 10 m/s²). Hitung gaya apungnya!</p>
+                            <p class="font-mono bg-skybrand-50 p-2 rounded">F<sub>a</sub> = 1.000 × 10 × 0,02 = <strong>200 N</strong></p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. KUIS INTERAKTIF (10 SOAL) -->
+        <section id="kuis" class="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-10 shadow-md border border-skybrand-200">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="inline-block px-3 py-1 rounded-full bg-skybrand-100 text-skybrand-700 font-bold text-xs uppercase tracking-wider mb-2">Bagian 6 • Uji Pemahaman</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Kuis Interaktif (10 Soal)</h2>
+                <p class="text-slate-600 text-sm mt-2">Pilih jawaban yang menurutmu paling tepat. Kamu akan langsung mendapatkan umpan balik dan penjelasan!</p>
+            </div>
+
+            <!-- Container Kuis -->
+            <div id="quiz-container" class="space-y-6">
+                <!-- Soal-soal akan dirender oleh JavaScript -->
+            </div>
+
+            <!-- Panel Skor Akhir (tersembunyi awalnya) -->
+            <div id="quiz-result" class="hidden mt-8 bg-gradient-to-br from-skybrand-50 to-cyan-50 rounded-2xl p-6 sm:p-8 border-2 border-skybrand-300 text-center">
+                <div class="text-4xl mb-2" id="result-emoji">🎉</div>
+                <h3 class="font-display text-2xl font-bold text-slate-900">Skor Akhir Kamu</h3>
+                <div class="text-5xl font-display font-extrabold text-skybrand-600 my-3" id="final-score">0 / 100</div>
+                <p class="text-slate-700 font-medium mb-6" id="result-message"></p>
+                <button onclick="resetQuiz()" class="px-6 py-3 rounded-xl bg-skybrand-500 hover:bg-skybrand-600 text-white font-bold shadow-md transition">
+                    🔄 Ulangi Kuis
+                </button>
+            </div>
+        </section>
+
+        <!-- 7. KESIMPULAN -->
+        <section id="kesimpulan" class="scroll-mt-24 bg-gradient-to-br from-slate-900 to-skybrand-900 text-white rounded-3xl p-6 sm:p-10 shadow-lg">
+            <div class="max-w-3xl mx-auto">
+                <span class="text-skybrand-300 font-bold text-xs uppercase tracking-wider">Bagian 7 • Rangkuman Materi</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1 mb-6">Kesimpulan Penting yang Perlu Diingat</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
+                        <h3 class="font-bold text-skybrand-300 mb-1">1. Besaran Dasar</h3>
+                        <p class="text-sm text-sky-50">Gaya (F), Massa (m), Massa Jenis (ρ = m/V), dan Volume (V) adalah dasar utama untuk menghitung semua jenis tekanan.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
+                        <h3 class="font-bold text-skybrand-300 mb-1">2. Tekanan Zat Padat</h3>
+                        <p class="text-sm text-sky-50"><strong>P = F / A</strong>. Makin kecil luas bidang tekan (runcing/tajam), makin besar tekanan yang dihasilkan.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
+                        <h3 class="font-bold text-skybrand-300 mb-1">3. Tekanan Hidrostatis</h3>
+                        <p class="text-sm text-sky-50"><strong>P<sub>h</sub> = ρ · g · h</strong>. Makin dalam zat cair, makin besar tekanannya. Minyak mengapung di atas air karena ρ minyak lebih kecil.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15">
+                        <h3 class="font-bold text-skybrand-300 mb-1">4. Tekanan Gas</h3>
+                        <p class="text-sm text-sky-50">Berasal dari tumbukan partikel gas. Menyedot minuman dengan pipet terjadi berkat dorongan tekanan udara luar.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/15 sm:col-span-2">
+                        <h3 class="font-bold text-skybrand-300 mb-1">5. Hukum Pascal & Archimedes</h3>
+                        <p class="text-sm text-sky-50">Hukum Pascal (<strong>F₁/A₁ = F₂/A₂</strong>) dimanfaatkan pada dongkrak hidrolik. Hukum Archimedes (<strong>F<sub>a</sub> = ρ · g · V<sub>celup</sub></strong>) menjelaskan mengapa benda bisa mengapung, melayang, atau tenggelam.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-skybrand-100 py-8 mt-12">
+        <div class="max-w-6xl mx-auto px-4 text-center text-sm text-slate-500">
+            <p class="font-medium text-slate-700">Website Pembelajaran Interaktif IPA Kelas 8 SMP</p>
+            <p class="mt-1">Materi Tekanan Zat Padat, Cair, Gas, Hukum Pascal & Archimedes • Dibuat untuk belajar yang menyenangkan.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT INTERAKTIF ==================== -->
+    <script>
+        // Toggle Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Data 10 Soal Kuis Pilihan Ganda
+        const quizData = [
+            {
+                question: "1. Perbandingan antara massa suatu benda dengan volumenya disebut...",
+                options: ["Gaya", "Massa jenis", "Tekanan", "Berat jenis"],
+                answer: 1,
+                explanation: "Massa jenis (ρ) dirumuskan dengan ρ = m / V, yang menunjukkan tingkat kerapatan suatu zat."
+            },
+            {
+                question: "2. Satuan Sistem Internasional (SI) untuk tekanan adalah...",
+                options: ["Newton (N)", "Kilogram (kg)", "Pascal (Pa)", "Meter kubik (m³)"],
+                answer: 2,
+                explanation: "Tekanan memiliki satuan N/m² atau yang dikenal dengan Pascal (Pa)."
+            },
+            {
+                question: "3. Mengapa ujung paku dibuat runcing?",
+                options: [
+                    "Agar gaya dorongnya berkurang",
+                    "Agar luas bidang tekan kecil sehingga tekanannya besar",
+                    "Agar massa paku menjadi lebih berat",
+                    "Agar paku mudah patah saat dipukul"
+                ],
+                answer: 1,
+                explanation: "Sesuai rumus P = F / A, luas bidang tekan (A) yang kecil akan menghasilkan tekanan (P) yang besar."
+            },
+            {
+                question: "4. Sebuah kotak memiliki gaya tekan 80 N dan luas alas 2 m². Tekanan kotak tersebut adalah...",
+                options: ["20 Pa", "40 Pa", "80 Pa", "160 Pa"],
+                answer: 1,
+                explanation: "P = F / A = 80 N / 2 m² = 40 Pa."
+            },
+            {
+                question: "5. Faktor yang memengaruhi besarnya tekanan hidrostatis di dalam zat cair adalah...",
+                options: [
+                    "Luas wadah dan warna air",
+                    "Massa jenis zat cair, gravitasi, dan kedalaman",
+                    "Bentuk wadah dan suhu ruangan",
+                    "Berat benda dan volume wadah"
+                ],
+                answer: 1,
+                explanation: "Tekanan hidrostatis dirumuskan Ph = ρ · g · h, sehingga bergantung pada massa jenis (ρ), gravitasi (g), dan kedalaman (h)."
+            },
+            {
+                question: "6. Ketika air dan minyak dicampur dalam satu gelas, minyak berada di atas air karena...",
+                options: [
+                    "Minyak lebih panas daripada air",
+                    "Massa jenis minyak lebih kecil daripada air",
+                    "Tekanan udara mendorong minyak ke atas",
+                    "Volume minyak selalu lebih besar"
+                ],
+                answer: 1,
+                explanation: "Zat yang memiliki massa jenis (ρ) lebih kecil akan berada di lapisan atas."
+            },
+            {
+                question: "7. Kita dapat menyedot minuman dengan pipet/sedotan karena...",
+                options: [
+                    "Tekanan di dalam sedotan turun sehingga udara luar mendorong air naik",
+                    "Air memiliki sifat melawan gravitasi secara alami",
+                    "Sedotan menarik partikel air dengan gaya magnet",
+                    "Tekanan di dalam sedotan menjadi lebih besar dari udara luar"
+                ],
+                answer: 0,
+                explanation: "Saat disedot, tekanan udara di dalam pipet berkurang, lalu tekanan atmosfer di luar mendorong cairan naik."
+            },
+            {
+                question: "8. Alat berikut yang bekerja berdasarkan prinsip Hukum Pascal adalah...",
+                options: ["Balon udara", "Kapal laut", "Dongkrak hidrolik", "Termometer"],
+                answer: 2,
+                explanation: "Dongkrak hidrolik dan rem hidrolik memanfaatkan Hukum Pascal (F₁/A₁ = F₂/A₂)."
+            },
+            {
+                question: "9. Menurut Hukum Archimedes, sebuah benda akan melayang di dalam air jika...",
+                options: [
+                    "Massa jenis benda lebih besar dari massa jenis air",
+                    "Massa jenis benda sama dengan massa jenis air",
+                    "Massa jenis benda lebih kecil dari massa jenis air",
+                    "Volume benda sama dengan nol"
+                ],
+                answer: 1,
+                explanation: "Benda melayang terjadi ketika ρ benda = ρ zat cair (gaya apung sama dengan berat benda)."
+            },
+            {
+                question: "10. Sebuah benda dicelupkan ke air (ρ = 1.000 kg/m³, g = 10 m/s²). Jika volume yang tercelup 0,01 m³, maka gaya apungnya adalah...",
+                options: ["10 N", "50 N", "100 N", "1.000 N"],
+                answer: 2,
+                explanation: "Fa = ρ · g · Vcelup = 1.000 × 10 × 0,01 = 100 N."
+            }
+        ];
+
+        let userAnswers = new Array(quizData.length).fill(null);
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            quizData.forEach((item, qIndex) => {
+                const card = document.createElement('div');
+                card.className = 'bg-slate-50 rounded-2xl p-5 border border-slate-200';
+                card.id = `q-card-${qIndex}`;
+
+                let optionsHtml = '';
+                const labels = ['A', 'B', 'C', 'D'];
+                item.options.forEach((opt, optIndex) => {
+                    optionsHtml += `
+                        <button 
+                            onclick="selectAnswer(${qIndex}, ${optIndex})"
+                            id="q-${qIndex}-opt-${optIndex}"
+                            class="quiz-option w-full text-left flex items-start gap-3 p-3 rounded-xl border border-slate-200 bg-white text-sm text-slate-700 font-medium"
+                        >
+                            <span class="w-6 h-6 rounded-md bg-slate-100 text-slate-600 flex items-center justify-center text-xs font-bold shrink-0">${labels[optIndex]}</span>
+                            <span>${opt}</span>
+                        </button>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <p class="font-semibold text-slate-900 mb-3 text-sm sm:text-base">${item.question}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${optionsHtml}
+                    </div>
+                    <div id="feedback-${qIndex}" class="hidden mt-3 p-3 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function selectAnswer(qIndex, optIndex) {
+            // Jika sudah dijawab, abaikan klik ulang
+            if (userAnswers[qIndex] !== null) return;
+
+            userAnswers[qIndex] = optIndex;
+            const item = quizData[qIndex];
+            const isCorrect = optIndex === item.answer;
+            const feedbackEl = document.getElementById(`feedback-${qIndex}`);
+
+            // Disable semua tombol di soal ini dan warnai
+            item.options.forEach((_, i) => {
+                const btn = document.getElementById(`q-${qIndex}-opt-${i}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:border-skybrand-500');
+
+                if (i === item.answer) {
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                } else if (i === optIndex && !isCorrect) {
+                    btn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+                } else {
+                    btn.classList.add('opacity-60');
+                }
+            });
+
+            // Tampilkan umpan balik langsung
+            feedbackEl.classList.remove('hidden');
+            if (isCorrect) {
+                feedbackEl.className = 'mt-3 p-3 rounded-xl text-xs sm:text-sm bg-emerald-100/80 text-emerald-900 border border-emerald-200';
+                feedbackEl.innerHTML = `<strong>✅ Benar!</strong> ${item.explanation}`;
+            } else {
+                feedbackEl.className = 'mt-3 p-3 rounded-xl text-xs sm:text-sm bg-rose-100/80 text-rose-900 border border-rose-200';
+                feedbackEl.innerHTML = `<strong>❌ Kurang tepat.</strong> ${item.explanation}`;
+            }
+
+            // Cek apakah semua soal sudah dijawab
+            if (userAnswers.every(ans => ans !== null)) {
+                showFinalScore();
+            }
+        }
+
+        function showFinalScore() {
+            let correctCount = 0;
+            userAnswers.forEach((ans, idx) => {
+                if (ans === quizData[idx].answer) correctCount++;
+            });
+            const score = correctCount * 10;
+
+            const resultPanel = document.getElementById('quiz-result');
+            document.getElementById('final-score').textContent = `${score} / 100`;
+
+            const emojiEl = document.getElementById('result-emoji');
+            const msgEl = document.getElementById('result-message');
+
+            if (score >= 90) {
+                emojiEl.textContent = '🏆';
+                msgEl.textContent = `Luar biasa! Kamu benar ${correctCount} dari 10 soal. Pemahamanmu tentang materi tekanan sangat mantap!`;
+            } else if (score >= 70) {
+                emojiEl.textContent = '🎉';
+                msgEl.textContent = `Bagus sekali! Kamu benar ${correctCount} dari 10 soal. Sedikit lagi menuju nilai sempurna!`;
+            } else {
+                emojiEl.textContent = '💪';
+                msgEl.textContent = `Tetap semangat! Kamu benar ${correctCount} dari 10 soal. Yuk baca ulang bagian yang masih bingung lalu coba lagi.`;
+            }
+
+            resultPanel.classList.remove('hidden');
+            resultPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetQuiz() {
+            userAnswers = new Array(quizData.length).fill(null);
+            document.getElementById('quiz-result').classList.add('hidden');
+            renderQuiz();
+            document.getElementById('kuis').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Jalankan kuis saat halaman dimuat
+        renderQuiz();
+    </script>
+</body>
+</html>
